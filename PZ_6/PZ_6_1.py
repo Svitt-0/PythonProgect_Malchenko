@@ -1,22 +1,16 @@
 #Дан список A размера N. Вывести его элементы в следующем порядке: A1, A2, AN,
 # AN-1 , A3 , A4 , AN-2, AN-3, ... .
 import random
-N = int(input("Введите размер списка N: "))
-A = [random.randint(1,99) for _ in range(N)]
-print("Исходный список:", A)
-print("Ответ:")
+n = int(input("Введите N: "))
+A = [random.randint(1, 100) for _ in range(n)]
+print("Исходный:", A)
 left = 0
-right = N - 1
-while left <= right:
-    print(A[left], end= '')
-    left += 1
-    if left <= right:
-        print(A[left], end= '')
+right = n - 1
+for i in range(n):
+    if i % 2 == 0:
+        print(A[left], end=" ")
         left += 1
-    if left <= right:
-        print(A[left], end='')
-        right -= 1
-    if left <= right:
-        print(A[left], end='')
+    else:
+        print(A[right], end=" ")
         right -= 1
 

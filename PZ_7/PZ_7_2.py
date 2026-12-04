@@ -2,8 +2,6 @@
 #каждое слово начиналось с заглавной буквы. Словом считать набор символов, не
 #содержащий пробелов и ограниченный пробелами или началом/концом строки.
 #Слова, не начинающиеся с буквы, не изменять.
-from curses.ascii import isalpha
-
 s = input("Введите предложение: ")
 result = " ".join(word.capitalize() if word[0].isalpha() else word for word in s.split())
 print(result)
